@@ -1,0 +1,76 @@
+/* --- мобильная версия: читаемые метрики и просмотр экранов на весь экран --- */
+.case .nv-mets.sm .nv-met b{white-space:normal}
+@media (max-width:560px){
+ .case .nv-mets,#case-supplyportal .nv-mets,#case-seedhunter .nv-mets{grid-template-columns:minmax(0,1fr)}
+ .case .nv-met{min-height:0;gap:10px;padding:18px 20px}
+ .case .nv-mets.sm .nv-met{padding:var(--s1) 0 0}
+}
+.zm-b{display:none}
+@media (max-width:900px){
+ .case .zm-ok{position:relative;cursor:zoom-in}
+ .case .zm-b{position:absolute;z-index:8;top:calc(var(--p,14px) + 8px);right:calc(var(--p,14px) + 8px);display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 9px;border-radius:999px;background:rgba(17,17,17,.78);color:#fff;font-size:12px;font-weight:500;line-height:1;pointer-events:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+ .case .zm-b svg{width:14px;height:14px}
+}
+.zm{position:fixed;inset:0;z-index:200;display:none;background:var(--bg)}
+.zm.on{display:block}
+.zm-in{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.zm-in img{display:block;width:max(100vw,1100px);max-width:none;height:auto}
+.zm-x{position:fixed;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--fg);color:var(--bg);cursor:pointer;box-shadow:0 6px 20px -6px rgba(0,0,0,.4)}
+.zm-x svg{width:20px;height:20px}
+.zm-h{position:fixed;z-index:2;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));translate:-50% 0;margin:0;padding:8px 14px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:13px;line-height:1.2;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.zm-h.off{opacity:0}
+html.zm-lock,html.zm-lock body,html.zm-lock .case{overflow:hidden}
+
+/* --- тетрадь: одна текстура на всю обложку без швов, без полосы сгиба --- */
+.front,.back{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1240' viewBox='0 0 1000 1240' preserveAspectRatio='none'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.34'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23f%29'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1240' viewBox='0 0 1000 1240' preserveAspectRatio='none'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .32 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 30% 20%,#9fe5bc,#8dd7aa 60%,#82cd9f);background-size:100% 100%,100% 100%,auto;background-repeat:no-repeat;background-blend-mode:soft-light,multiply,normal}
+.front .crease,.back .crease{display:none}
+/* --- главная на телефоне: тетрадь меньше, страница скроллится поверх неё, название кейса над мокапом --- */
+@media (max-width:700px){:root{--cw:min(56vw,calc((100svh - 330px)/1.236))}}
+@media (pointer:coarse){
+ .hang,.hang *{touch-action:pan-y}
+ .hero .about,.hero .name,.hero .role,.hero .hint{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ .hero,.hero *{-webkit-tap-highlight-color:transparent}
+}
+@media (max-width:900px){
+ .v2 .txt{display:contents}
+ .v2 .top-g{order:0}
+ .v2 .stack{order:1}
+ .v2 .goo{order:2;justify-self:start}
+ /* появление блоков на телефоне: быстрее и без задержек */
+ .rv,.cs-rv{transition-duration:.4s,.45s,.6s!important;transition-delay:0s!important}
+ .rv:not(.in),.cs-rv:not(.in){translate:0 12px}
+ .case .cs-h1 span{transition-duration:.6s;transition-delay:0s}
+}
+/* --- главная на телефоне: вместо ноутбука только экран в рамке, как в кейсах --- */
+@media (max-width:900px){
+ .chapter .stage{aspect-ratio:auto!important;border-radius:clamp(20px,6vw,28px);background:color-mix(in srgb,var(--fg) 5%,var(--bg))!important;overflow:hidden!important}
+ .chapter .rig{position:relative;inset:auto;scale:1!important;transition:none}
+ .chapter .mac{position:relative;left:0;top:0;width:100%;aspect-ratio:auto;padding:7.05%;box-sizing:border-box}
+ .chapter .mac::after{content:none}
+ .chapter .mac .scr{position:relative;left:0;top:0;width:100%;height:auto;aspect-ratio:1263/789;border-radius:clamp(8px,2.6vw,12px);box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 8%,transparent)}
+}
+/* экран на всю ширину, без подложки: раскладка экрана та же, масштаб подогнан под ширину */
+@media (max-width:900px){
+ .chapter .stage{aspect-ratio:1263/789!important;background:none!important;border-radius:clamp(8px,2.6vw,12px);box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 8%,transparent)}
+ .chapter .mac{transform-origin:0 0;transform:translate(-8.207cqw,-8.207cqw) scale(1.1641)}
+ .chapter .mac .scr{border-radius:0;box-shadow:none}
+}
+/* --- артефакты исследования скрыты по умолчанию, открываются кнопкой --- */
+.afold{position:relative!important;inset:auto!important;box-sizing:border-box;width:100%;max-width:var(--nv-w);margin:var(--s3) auto 0}
+.afold-b{display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 20px;border:1px solid color-mix(in srgb,var(--fg) 22%,transparent);border-radius:999px;background:none;color:var(--fg);font:inherit;font-size:16px;font-weight:500;line-height:1.2;cursor:pointer;transition:background .25s,border-color .25s}
+.afold-b:hover{background:color-mix(in srgb,var(--fg) 6%,transparent);border-color:color-mix(in srgb,var(--fg) 40%,transparent)}
+.afold-b:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.afold-b svg{width:18px;height:18px;transition:rotate .35s cubic-bezier(.2,.8,.2,1)}
+.afold.open .afold-b svg{rotate:180deg}
+.afold-c{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.afold.open .afold-c{grid-template-rows:1fr}
+.afold-in{min-height:0;overflow:hidden}
+.afold-in>:first-child{margin-top:var(--s2)!important}
+.afold:not(.open) .afold-in{visibility:hidden;transition:visibility 0s .5s}
+@media (prefers-reduced-motion:reduce){.afold-c,.afold-b svg{transition:none}}
+@media (max-width:900px){.chapter{margin-top:0}}
+/* --- единая сетка отступов во всех кейсах: текст → текст s1, заголовок → текст s2, текст → артефакт и между подблоками s3 --- */
+.case .nv-s > .nv-col:not(:first-child){margin-top:var(--s3)!important}
+.case .nv-s > .nv-col + .nv-fig{margin-top:var(--s3)!important}
+.case .nv-s > div:not([class]){margin-top:var(--s3)!important}
+.case .nv-s > .nv-col:has(> .nv-eb2:last-child) + div:not([class]){margin-top:var(--s1)!important}

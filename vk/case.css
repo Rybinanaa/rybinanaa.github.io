@@ -1,0 +1,17 @@
+/* --- Время книг: флоу со скриптовым курсором --- */
+#case-vremyaknig .nv-h{text-wrap:wrap}
+.case .vkf{--u:calc(100cqw/1280);position:relative;aspect-ratio:1280/800;overflow:hidden;container-type:inline-size;border-radius:calc(var(--r)*.5);background:#fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--fg) 8%,transparent)}
+.case .vkf-s{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+.case .vkf-s.on{opacity:1;z-index:1}
+.case .vkf-s img{display:block;width:100%;height:auto;max-width:none;transform:translateY(calc(var(--u)*var(--y,0)*-1));transition:transform 1.2s cubic-bezier(.45,0,.25,1)}
+.case .vkf-ty{position:absolute;z-index:5;display:none;align-items:center;box-sizing:border-box;padding-left:calc(var(--u)*12);background:#fff;color:#171717;font:400 calc(var(--u)*16)/1 "Inter",system-ui,sans-serif;white-space:nowrap;overflow:hidden}
+.case .vkf-ty.on{display:flex}
+.case .vkf-cur{position:absolute;z-index:7;left:0;top:0;width:calc(var(--u)*24);margin:calc(var(--u)*-3) 0 0 calc(var(--u)*-5);transform:translate(calc(var(--u)*var(--cx,1100)),calc(var(--u)*var(--cy,700)));transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.case .vkf-cur svg{display:block;width:100%;filter:drop-shadow(0 calc(var(--u)*3) calc(var(--u)*4) rgba(0,0,0,.35));transition:scale .15s}
+.case .vkf-cur.clk svg{scale:.82}
+.case .vkf-rp{position:absolute;z-index:6;left:calc(var(--u)*var(--rx,0));top:calc(var(--u)*var(--ry,0));width:calc(var(--u)*40);aspect-ratio:1;margin:calc(var(--u)*-20) 0 0 calc(var(--u)*-20);border-radius:50%;background:rgba(127,86,217,.32);opacity:0;scale:0;pointer-events:none}
+.case .vkf-rp.go{animation:hfRp .6s ease-out}
+.case .vkf.now,.case .vkf.now *{transition:none !important}
+.case .vkf-cap{min-height:3em;margin:calc(var(--p)*.6) 0 0;transition:opacity .3s}
+.case .vkf-cap.out{opacity:0}
+@media(prefers-reduced-motion:reduce){.case .vkf-cur,.case .vkf-rp{display:none}}
